@@ -273,7 +273,7 @@ class XRayCore:
             if inbound.get('tag') == 'API_INBOUND':
                 continue
             network = (inbound.get('streamSettings') or {}).get('network')
-            proto = 'udp' if network == 'hysteria' else 'tcp'
+            proto = 'udp' if network in ('hysteria', 'kcp') else 'tcp'
             sockets.append({
                 "tag": inbound.get('tag'),
                 "proto": proto,
